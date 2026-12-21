@@ -1,6 +1,14 @@
 # DevOps Ops Hub
 
-A curated, public directory of essential **Azure**, **Azure DevOps**, **GitHub**, **Cloud Status**, **Networking**, and **Terraform** links — organized with **what you can check on each site** so you can triage outages and daily DevOps tasks fast.
+A curated, public directory and **live status dashboard** of essential **Azure**, **Azure DevOps**, **GitHub**, **Cloud Status**, **Networking**, and **Terraform** links — organized with **what you can check on each site** so you can triage outages and daily DevOps tasks fast.
+
+## 🌐 Live Dashboard
+
+**Open Dashboard:** [https://1-anand.github.io/devops-ops-hub/](https://1-anand.github.io/devops-ops-hub/)
+
+- **Live Operational / Incident Badges** fetched directly from official Statuspage JSON APIs (`GitHub`, `Docker`, `HashiCorp`, `Cloudflare`, `Atlassian`, `npm`, `PyPI`).
+- **One-click "Open Core Status ↗"** button (Azure DevOps, Azure, GitHub, Docker).
+- **Search, Category Tabs, Copy URL, Auto OS Dark/Light Mode** — 100% static with zero cookies or tracking.
 
 ---
 
@@ -27,7 +35,7 @@ When a pipeline, deployment, or app suddenly breaks, check in this order:
 | **Atlassian Status** | [status.atlassian.com](https://status.atlassian.com/) | Jira, Confluence, and Bitbucket service health |
 | **GitLab Status** | [status.gitlab.com](https://status.gitlab.com/) | GitLab.com CI/CD runners, container registry, and API status |
 | **npm Status** | [status.npmjs.org](https://status.npmjs.org/) | npm registry availability when Node.js/JS builds fail |
-| **PyPI Status** | [status.pypi.org](https://status.pypi.org/) | Python Package Index health when `pip install` fails |
+| **PyPI / Python Status** | [status.python.org](https://status.python.org/) | Python Package Index (PyPI) & python.org health when `pip install` fails |
 | **AWS Health** | [health.aws.amazon.com](https://health.aws.amazon.com/health/status) | AWS regional service health dashboard |
 | **Google Cloud Health** | [status.cloud.google.com](https://status.cloud.google.com/) | GCP regional & global service status |
 
@@ -55,7 +63,7 @@ When a pipeline, deployment, or app suddenly breaks, check in this order:
 | **SSL Labs Server Test** | [ssllabs.com/ssltest](https://www.ssllabs.com/ssltest/) | Deep TLS/SSL certificate chain, expiry, cipher suite, and security grade audit |
 | **MXToolbox** | [mxtoolbox.com](https://mxtoolbox.com/) | DNS records, SPF/DKIM/DMARC, blacklist, and network troubleshooting |
 | **Crontab Guru** | [crontab.guru](https://crontab.guru/) | Verify cron schedule expressions for GitHub Actions and Azure Pipelines |
-| **JWT Decoder (Microsoft)** | [jwt.ms](https://jwt.ms/) | Decode and inspect Azure Entra ID / OIDC JWT tokens client-side |
+| **JWT.io Debugger** | [jwt.io](https://jwt.io/) | Decode & inspect JWT tokens *(replaces retired `jwt.ms`, which returns HTTP 403)* — avoid pasting prod secrets |
 | **File Diff Viewer** | [1-anand.github.io/file-diff-viewer](https://1-anand.github.io/file-diff-viewer/) | Private, zero-network side-by-side/unified code diff & raw `git diff` patch viewer |
 
 ---
@@ -63,8 +71,9 @@ When a pipeline, deployment, or app suddenly breaks, check in this order:
 ## 🗺️ Roadmap
 
 - [x] **Phase 1:** Curated public link hub with clear usage descriptions (`README.md`)
-- [ ] **Phase 2:** Interactive **GitHub Pages Dashboard** (search, category filters, light/dark mode, and one-click "Open Outage Tabs")
-- [ ] **Phase 3:** Live status badges powered by official public status APIs + scheduled GitHub Actions `status.json` updater (since status sites block direct `<iframe>` embedding via `X-Frame-Options: DENY`)
+- [x] **Phase 2:** Interactive **GitHub Pages Dashboard** (search, category filters, light/dark mode, and one-click "Open Core Status")
+- [x] **Phase 3 (Partial):** Live status badges powered by official public Statuspage APIs *(no `<iframe>` embedding needed)*
+- [ ] **Phase 4:** Optional scheduled GitHub Actions `status.json` check for non-CORS status pages (Azure / ADO / AWS / GCP)
 
 ---
 
