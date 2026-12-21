@@ -1,0 +1,238 @@
+[
+  {
+    "id": "ado-status",
+    "category": "status",
+    "name": "Azure DevOps Status",
+    "url": "https://status.dev.azure.com/",
+    "display": "status.dev.azure.com",
+    "description": "Live health for Pipelines, Repos, Boards, Artifacts, and Test Plans by geography.",
+    "tags": ["azure", "devops", "pipelines", "outage"],
+    "core": true
+  },
+  {
+    "id": "azure-status",
+    "category": "status",
+    "name": "Azure Status",
+    "url": "https://azure.status.microsoft/en-us/status",
+    "display": "azure.status.microsoft",
+    "description": "Global and regional Azure service incidents, outages, and advisories.",
+    "tags": ["azure", "cloud", "outage", "region"],
+    "core": true
+  },
+  {
+    "id": "github-status",
+    "category": "status",
+    "name": "GitHub Status",
+    "url": "https://www.githubstatus.com/",
+    "display": "githubstatus.com",
+    "description": "Live status for Git operations, Actions, Pages, Pull Requests, API, and Packages.",
+    "tags": ["github", "git", "actions", "pages"],
+    "statusApi": "https://www.githubstatus.com/api/v2/status.json",
+    "core": true
+  },
+  {
+    "id": "docker-status",
+    "category": "status",
+    "name": "Docker Status",
+    "url": "https://status.docker.com/",
+    "display": "status.docker.com",
+    "description": "Docker Hub pull/push, Registry, Build, and Authentication health.",
+    "tags": ["docker", "container", "registry"],
+    "statusApi": "https://status.docker.com/api/v2/status.json",
+    "core": true
+  },
+  {
+    "id": "hashicorp-status",
+    "category": "status",
+    "name": "HashiCorp Status",
+    "url": "https://status.hashicorp.com/",
+    "display": "status.hashicorp.com",
+    "description": "Terraform Registry, HCP Terraform, and Vault availability.",
+    "tags": ["terraform", "hashicorp", "vault"],
+    "statusApi": "https://status.hashicorp.com/api/v2/status.json"
+  },
+  {
+    "id": "cloudflare-status",
+    "category": "status",
+    "name": "Cloudflare Status",
+    "url": "https://www.cloudflarestatus.com/",
+    "display": "cloudflarestatus.com",
+    "description": "Global CDN, DNS, Workers, and Pages incidents.",
+    "tags": ["cloudflare", "dns", "cdn"],
+    "statusApi": "https://www.cloudflarestatus.com/api/v2/status.json"
+  },
+  {
+    "id": "atlassian-status",
+    "category": "status",
+    "name": "Atlassian Status",
+    "url": "https://status.atlassian.com/",
+    "display": "status.atlassian.com",
+    "description": "Jira, Confluence, and Bitbucket service health.",
+    "tags": ["jira", "confluence", "bitbucket"],
+    "statusApi": "https://status.atlassian.com/api/v2/status.json"
+  },
+  {
+    "id": "gitlab-status",
+    "category": "status",
+    "name": "GitLab Status",
+    "url": "https://status.gitlab.com/",
+    "display": "status.gitlab.com",
+    "description": "GitLab.com CI/CD runners, container registry, and API status.",
+    "tags": ["gitlab", "ci", "registry"]
+  },
+  {
+    "id": "npm-status",
+    "category": "status",
+    "name": "npm Status",
+    "url": "https://status.npmjs.org/",
+    "display": "status.npmjs.org",
+    "description": "npm registry availability when Node.js/JS builds fail.",
+    "tags": ["npm", "node", "javascript"],
+    "statusApi": "https://status.npmjs.org/api/v2/status.json"
+  },
+  {
+    "id": "pypi-status",
+    "category": "status",
+    "name": "PyPI / Python Status",
+    "url": "https://status.python.org/",
+    "display": "status.python.org",
+    "description": "Python Package Index (PyPI) & python.org health when pip install fails.",
+    "tags": ["python", "pip", "pypi"],
+    "statusApi": "https://status.python.org/api/v2/status.json"
+  },
+  {
+    "id": "aws-status",
+    "category": "status",
+    "name": "AWS Health",
+    "url": "https://health.aws.amazon.com/health/status",
+    "display": "health.aws.amazon.com",
+    "description": "AWS regional service health dashboard.",
+    "tags": ["aws", "cloud", "outage"]
+  },
+  {
+    "id": "gcp-status",
+    "category": "status",
+    "name": "Google Cloud Health",
+    "url": "https://status.cloud.google.com/",
+    "display": "status.cloud.google.com",
+    "description": "GCP regional and global service status.",
+    "tags": ["gcp", "google", "cloud"]
+  },
+  {
+    "id": "azurespeed",
+    "category": "azure",
+    "name": "Azure Speed Test",
+    "url": "https://www.azurespeed.com/",
+    "display": "azurespeed.com",
+    "description": "Measure Azure region latency, download/upload speed, IP ranges, and region lists.",
+    "tags": ["azure", "latency", "region", "speed"]
+  },
+  {
+    "id": "azure-pricing",
+    "category": "azure",
+    "name": "Azure Pricing Calculator",
+    "url": "https://azure.microsoft.com/en-us/pricing/calculator/",
+    "display": "azure.microsoft.com/pricing",
+    "description": "Estimate hourly/monthly costs across regions before running terraform apply.",
+    "tags": ["azure", "cost", "pricing", "finops"]
+  },
+  {
+    "id": "azure-quotas",
+    "category": "azure",
+    "name": "Azure Quotas & Limits",
+    "url": "https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/azure-subscription-service-limits",
+    "display": "learn.microsoft.com/limits",
+    "description": "Official subscription limits and quotas (App Service, VMs, OpenAI, Storage).",
+    "tags": ["azure", "quota", "limits"]
+  },
+  {
+    "id": "azure-caf",
+    "category": "azure",
+    "name": "Azure CAF Abbreviations",
+    "url": "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/azure-best-practices/resource-abbreviations",
+    "display": "learn.microsoft.com/caf",
+    "description": "Standard naming prefixes (rg, vnet, snet, st, kv, acr, cae, pep, etc.).",
+    "tags": ["azure", "naming", "caf", "terraform"]
+  },
+  {
+    "id": "azure-ips",
+    "category": "azure",
+    "name": "Azure Service Tags & IPs",
+    "url": "https://www.microsoft.com/en-us/download/details.aspx?id=56519",
+    "display": "microsoft.com/service-tags",
+    "description": "Weekly JSON download of Azure Service Tag IP ranges for NSGs and firewalls.",
+    "tags": ["azure", "ip", "firewall", "nsg"]
+  },
+  {
+    "id": "tf-registry",
+    "category": "azure",
+    "name": "Terraform Registry",
+    "url": "https://registry.terraform.io/",
+    "display": "registry.terraform.io",
+    "description": "Official provider docs (azurerm, azuread), arguments, and community modules.",
+    "tags": ["terraform", "iac", "azurerm", "docs"]
+  },
+  {
+    "id": "cidr-xyz",
+    "category": "tools",
+    "name": "CIDR Calculator",
+    "url": "https://cidr.xyz/",
+    "display": "cidr.xyz",
+    "description": "Visual VNet and subnet CIDR splitting for Terraform networking plans.",
+    "tags": ["network", "cidr", "subnet", "vnet"]
+  },
+  {
+    "id": "dnschecker",
+    "category": "tools",
+    "name": "DNS Checker",
+    "url": "https://dnschecker.org/",
+    "display": "dnschecker.org",
+    "description": "Global DNS propagation, A, CNAME, TXT, and privatelink verification.",
+    "tags": ["dns", "network", "privatelink"]
+  },
+  {
+    "id": "ssl-labs",
+    "category": "tools",
+    "name": "SSL Labs Server Test",
+    "url": "https://www.ssllabs.com/ssltest/",
+    "display": "ssllabs.com/ssltest",
+    "description": "TLS/SSL certificate chain, expiry, cipher suite, and security grade audit.",
+    "tags": ["tls", "ssl", "security", "cert"]
+  },
+  {
+    "id": "mxtoolbox",
+    "category": "tools",
+    "name": "MXToolbox",
+    "url": "https://mxtoolbox.com/",
+    "display": "mxtoolbox.com",
+    "description": "DNS lookups, SPF/DKIM/DMARC checks, blacklist, and mail/network diagnostics.",
+    "tags": ["dns", "email", "network"]
+  },
+  {
+    "id": "crontab-guru",
+    "category": "tools",
+    "name": "Crontab Guru",
+    "url": "https://crontab.guru/",
+    "display": "crontab.guru",
+    "description": "Validate cron schedule expressions for GitHub Actions and Azure Pipelines.",
+    "tags": ["cron", "schedule", "ci"]
+  },
+  {
+    "id": "jwt-io",
+    "category": "tools",
+    "name": "JWT.io Debugger",
+    "url": "https://jwt.io/",
+    "display": "jwt.io",
+    "description": "Decode and inspect JWT tokens (replaces retired jwt.ms). Avoid pasting prod secrets.",
+    "tags": ["jwt", "oidc", "auth", "entra"]
+  },
+  {
+    "id": "file-diff-viewer",
+    "category": "tools",
+    "name": "File Diff Viewer",
+    "url": "https://1-anand.github.io/file-diff-viewer/",
+    "display": "1-anand.github.io/file-diff-viewer",
+    "description": "Zero-network client-side side-by-side/unified diff and raw git patch viewer.",
+    "tags": ["diff", "git", "patch", "local"]
+  }
+]

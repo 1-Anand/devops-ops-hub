@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://www.githubstatus.com https://status.docker.com https://status.hashicorp.com https://www.cloudflarestatus.com https://status.atlassian.com https://status.npmjs.org https://status.python.org; font-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none';">
+  <title>DevOps Ops Hub — Live Status &amp; Cloud Utilities Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">◎</div>
+        <div>
+          <h1>DevOps Ops Hub</h1>
+          <p class="subtitle">Azure, Azure DevOps, GitHub, Live Service Status &amp; Daily DevOps Tools</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button type="button" id="open-core-btn" class="btn btn-primary" title="Open Azure DevOps, Azure, GitHub, and Docker status in new tabs">
+          Open Core Status ↗
+        </button>
+        <button type="button" id="refresh-btn" class="btn btn-outline">↻ Refresh Status</button>
+        <button type="button" id="theme-toggle" class="btn btn-ghost">☾ Dark Mode</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Summary Bar -->
+    <section class="summary-grid" aria-label="Status summary">
+      <div class="summary-card card">
+        <span class="summary-label">Total Links</span>
+        <span class="summary-value" id="sum-total">0</span>
+      </div>
+      <div class="summary-card card">
+        <span class="summary-label">Live Operational</span>
+        <span class="summary-value text-ok" id="sum-ok">0</span>
+      </div>
+      <div class="summary-card card">
+        <span class="summary-label">Degraded / Incidents</span>
+        <span class="summary-value text-warn" id="sum-warn">0</span>
+      </div>
+      <div class="summary-card card">
+        <span class="summary-label">Last Checked</span>
+        <span class="summary-value summary-time" id="sum-time">Checking…</span>
+      </div>
+    </section>
+
+    <!-- Note about iframe limitation -->
+    <div class="notice card">
+      <strong>Note:</strong> Official status dashboards block <code>&lt;iframe&gt;</code> embedding (<code>X-Frame-Options: DENY</code>). This hub fetches <strong>live status JSON</strong> directly from public Statuspage APIs (GitHub, Docker, HashiCorp, Cloudflare, Atlassian, npm, PyPI) and gives instant one-click access to Azure &amp; ADO status pages.
+    </div>
+
+    <!-- Filters & Search -->
+    <section class="controls card" aria-label="Filter links">
+      <div class="tabs" role="tablist">
+        <button type="button" class="tab active" data-cat="all" role="tab" aria-selected="true">All</button>
+        <button type="button" class="tab" data-cat="status" role="tab" aria-selected="false">Status Pages</button>
+        <button type="button" class="tab" data-cat="azure" role="tab" aria-selected="false">Azure &amp; Terraform</button>
+        <button type="button" class="tab" data-cat="tools" role="tab" aria-selected="false">Networking &amp; Tools</button>
+      </div>
+      <input type="search" id="search-input" class="search-input" placeholder="Search Azure, DNS, Terraform, outage…" aria-label="Search links">
+    </section>
+
+    <!-- Cards Grid -->
+    <section id="cards-grid" class="cards-grid" aria-live="polite"></section>
+    <p id="empty-state" class="empty-state hidden">No matching links found. Try a different search or category.</p>
+  </main>
+
+  <footer class="footer">
+    <p>
+      100% static dashboard on GitHub Pages &bull; Zero cookies or tracking &bull;
+      <a href="https://github.com/1-Anand/devops-ops-hub" target="_blank" rel="noopener noreferrer">Source on GitHub</a>
+    </p>
+  </footer>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
