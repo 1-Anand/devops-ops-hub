@@ -29,24 +29,28 @@
   </header>
 
   <main class="container">
-    <!-- Summary Bar -->
-    <section class="summary-grid" aria-label="Status summary">
-      <div class="summary-card card">
-        <span class="summary-label">Total Links</span>
+    <!-- Summary Bar (Interactive Filter Tiles) -->
+    <section class="summary-grid" aria-label="Status summary filters">
+      <button type="button" class="summary-card card summary-tile" id="tile-all" data-status-filter="all" aria-pressed="false" title="Show all links">
+        <span class="summary-label">Total Links <span class="tile-check" aria-hidden="true"></span></span>
         <span class="summary-value" id="sum-total">0</span>
-      </div>
-      <div class="summary-card card">
-        <span class="summary-label">Live Operational</span>
+        <span class="summary-hint">Click to show all</span>
+      </button>
+      <button type="button" class="summary-card card summary-tile is-selected tile-ok" id="tile-ok" data-status-filter="ok" aria-pressed="true" title="Filter to live operational services (click again to show all)">
+        <span class="summary-label">Live Operational <span class="tile-check" aria-hidden="true">✓</span></span>
         <span class="summary-value text-ok" id="sum-ok">0</span>
-      </div>
-      <div class="summary-card card">
-        <span class="summary-label">Degraded / Incidents</span>
+        <span class="summary-hint">Active filter • click to uncheck</span>
+      </button>
+      <button type="button" class="summary-card card summary-tile tile-warn" id="tile-warn" data-status-filter="warn" aria-pressed="false" title="Filter to degraded or incident services">
+        <span class="summary-label">Degraded / Incidents <span class="tile-check" aria-hidden="true"></span></span>
         <span class="summary-value text-warn" id="sum-warn">0</span>
-      </div>
-      <div class="summary-card card">
+        <span class="summary-hint">Click to filter incidents</span>
+      </button>
+      <button type="button" class="summary-card card summary-tile tile-refresh" id="tile-refresh" title="Click to refresh live status now">
         <span class="summary-label">Last Checked</span>
         <span class="summary-value summary-time" id="sum-time">Checking…</span>
-      </div>
+        <span class="summary-hint">Click to refresh status</span>
+      </button>
     </section>
 
     <!-- Note about iframe limitation -->

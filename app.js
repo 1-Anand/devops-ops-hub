@@ -15,9 +15,16 @@
   const themeToggle = $('theme-toggle');
   const toastEl = $('toast');
   const tabs = Array.from(document.querySelectorAll('.tab'));
+  const tileAll = $('tile-all');
+  const tileOk = $('tile-ok');
+  const tileWarn = $('tile-warn');
+  const tileRefresh = $('tile-refresh');
 
   let links = [];
   let activeCategory = 'all';
+  // Default to showing Live Operational ("active") services; unchecking shows all
+  let activeStatusFilter = 'ok';
+  let hasCheckedOnce = false;
   const liveStatus = new Map();
   let toastTimer = null;
 
@@ -74,10 +81,49 @@
     sumWarn.textContent = String(warn);
   }
 
+  function syncTileState() {
+    const tiles = [
+      { el: tileAll, key: 'all', hintOn: 'Showing all links', hintOff: 'Click to show all' },
+      { el: tileOk, key: 'ok', hintOn: 'Active filter \u2022 click to show all', hintOff: 'Click to filter operational' },
+      { el: tileWarn, key: 'warn', hintOn: 'Active filter \u2022 click to show all', hintOff: 'Click to filter incidents' }
+    ];
+    for (const { el, key, hintOn, hintOff } of tiles) {
+      const selected = activeStatusFilter === key;
+      el.classList.toggle('is-selected', selected);
+      el.setAttribute('aria-pressed', String(selected));
+      const check = el.querySelector('.tile-check');
+      if (check) check.textContent = selected ? '\u2713' : '';
+      const hint = el.querySelector('.summary-hint');
+      if (hint) hint.textContent = selected ? hintOn : hintOff;
+    }
+  }
+
+  function setStatusFilter(next) {
+    // Clicking an already-selected active/warn tile unchecks it and shows all
+    if (next === activeStatusFilter && next !== 'all') {
+      activeStatusFilter = 'all';
+    } else {
+      activeStatusFilter = next;
+    }
+    syncTileState();
+    renderCards();
+  }
+
   function renderCards() {
     const query = searchInput.value.trim().toLowerCase();
     const filtered = links.filter((l) => {
       if (activeCategory !== 'all' && l.category !== activeCategory) return false;
+
+      if (activeStatusFilter === 'ok') {
+        if (!l.statusApi) return false;
+        const st = liveStatus.get(l.id);
+        if (!st || st.kind !== 'ok' || st.indicator !== 'none') return false;
+      } else if (activeStatusFilter === 'warn') {
+        if (!l.statusApi) return false;
+        const st = liveStatus.get(l.id);
+        if (!st || st.kind !== 'ok' || st.indicator === 'none') return false;
+      }
+
       if (!query) return true;
       const hay = `${l.name} ${l.display} ${l.description} ${(l.tags || []).join(' ')}`.toLowerCase();
       return hay.includes(query);
@@ -161,7 +207,16 @@
     }
 
     cardsGrid.replaceChildren(frag);
-    emptyState.classList.toggle('hidden', filtered.length > 0);
+    if (filtered.length === 0) {
+      emptyState.textContent = (!hasCheckedOnce && activeStatusFilter !== 'all')
+        ? 'Checking live service statuses\u2026'
+        : activeStatusFilter === 'warn'
+          ? 'No active degraded services or incidents right now. Click the tile again to show all links.'
+          : 'No matching links found. Try clearing your search or unchecking the active filter tile.';
+      emptyState.classList.remove('hidden');
+    } else {
+      emptyState.classList.add('hidden');
+    }
   }
 
   async function fetchOneStatus(link) {
@@ -187,6 +242,7 @@
     const statusLinks = links.filter((l) => l.statusApi);
     await Promise.allSettled(statusLinks.map(fetchOneStatus));
     const now = new Date();
+    hasCheckedOnce = true;
     sumTime.textContent = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
     updateSummary();
     renderCards();
@@ -205,6 +261,14 @@
     });
   });
 
+  tileAll.addEventListener('click', () => setStatusFilter('all'));
+  tileOk.addEventListener('click', () => setStatusFilter('ok'));
+  tileWarn.addEventListener('click', () => setStatusFilter('warn'));
+  tileRefresh.addEventListener('click', () => {
+    refreshAllStatuses();
+    showToast('Refreshing live status APIs\u2026');
+  });
+
   searchInput.addEventListener('input', renderCards);
   refreshBtn.addEventListener('click', () => {
     refreshAllStatuses();
@@ -221,6 +285,7 @@
     try {
       const res = await fetch('links.json', { cache: 'no-store' });
       links = await res.json();
+      syncTileState();
       updateSummary();
       renderCards();
       refreshAllStatuses();
