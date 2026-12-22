@@ -4,7 +4,8 @@ A curated, public directory and **live status dashboard** of essential **Azure**
 
 ## 🌐 Live Dashboard
 
-**Open Dashboard:** [https://devops-ops-hub.pages.dev/](https://devops-ops-hub.pages.dev/)
+**Open Dashboard:** [https://devops-ops-hub.pages.dev/](https://devops-ops-hub.pages.dev/)  
+**GitHub Pages Mirror:** [https://1-anand.github.io/devops-ops-hub/](https://1-anand.github.io/devops-ops-hub/)
 
 - **Live Operational / Incident Badges** fetched directly from official Statuspage JSON APIs (`GitHub`, `Docker`, `HashiCorp`, `Cloudflare`, `Atlassian`, `npm`, `PyPI`).
 - **One-click "Open Core Status ↗"** button (Azure DevOps, Azure, GitHub, Docker).
